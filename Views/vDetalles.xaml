@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARodriguezTallerS3.Views.vDetalles"
+             Title="vDetalles">
+
+    <ContentPage.Resources>
+        <!-- Estilos Explícitos -->
+        <Style x:Key="LabelTitleStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#003366"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+        </Style>
+        <Style x:Key="LabelValueStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#000"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="Datos del Contacto" Style="{StaticResource LabelTitleStyle}"/>
+
+            <Label Text="Tipo de Identificación:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblTipo"/>
+
+            <Label Text="Identificación:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblIdentificacion"/>
+
+            <Label Text="Nombres:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblNombres"/>
+
+            <Label Text="Apellidos:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblApellidos"/>
+
+            <Label Text="Fecha:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblFecha"/>
+
+            <Label Text="Correo:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblCorreo"/>
+
+            <Label Text="Salario:" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblSalario"/>
+
+            <Label Text="Aporte IESS (9.45%):" Style="{StaticResource LabelValueStyle}"/>
+            <Label x:Name="lblAporte"/>
+
+            <Button Text="Exportar a Archivo de Texto" Clicked="OnExportarClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARodriguezTallerS3.Views.vPrincipal"
+             Title="vPrincipal">
+
+    <ContentPage.Resources>
+       
+        <!-- Estilos Implícitos -->
+        <Style TargetType="Entry">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BackgroundColor" Value="#eef"/>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BackgroundColor" Value="#eef"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="BackgroundColor" Value="#0066cc"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <Grid Padding="20"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+            <!-- Imagen superior -->
+            <Image Source="https://univercimas.com/wp-content/uploads/2021/05/Logo-de-la-Universidad-Tecnologica-Israel-UTI.png"
+                   Grid.Row="0"
+                   HeightRequest="150"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   Margin="0,10"/>
+
+            <Picker x:Name="pickerTipo"
+                    Title="Tipo de Identificación"
+                    Grid.Row="1">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>CI</x:String>
+                        <x:String>RUC</x:String>
+                        <x:String>Pasaporte</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Entry x:Name="entryIdentificacion" Placeholder="Identificación" Grid.Row="2"/>
+            <Entry x:Name="entryNombres" Placeholder="Nombres" Grid.Row="3"/>
+            <Entry x:Name="entryApellidos" Placeholder="Apellidos" Grid.Row="4"/>
+            <DatePicker x:Name="dateFecha" Grid.Row="5"/>
+            <Entry x:Name="entryCorreo" Placeholder="Correo electrónico" Keyboard="Email" Grid.Row="6"/>
+            <Entry x:Name="entrySalario" Placeholder="Salario" Keyboard="Numeric" Grid.Row="7"/>
+
+            <Button Text="Guardar y Ver Detalles"
+                    Grid.Row="8"
+                    Clicked="OnGuardarClicked"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>
